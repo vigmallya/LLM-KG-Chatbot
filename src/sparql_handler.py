@@ -1,3 +1,4 @@
+import streamlit as st
 from langchain_openai import ChatOpenAI
 from langchain.schema.runnable import RunnableSequence
 from SPARQLWrapper import SPARQLWrapper, JSON, SPARQLExceptions
@@ -80,6 +81,7 @@ def generate_sparql_query(Entity, Relationship, Meaning):
 
         cleaned_response = sparql_query_response.content.strip().replace("```SPARQL", "").replace("```", "").replace("`", "")
         logger.info(f"Generated SPARQL query: {cleaned_response}")
+        st.session_state.current_sparql_query = cleaned_response
     
         # Define the DBpedia endpoint
         endpoint_url = "https://dbpedia.org/sparql"
@@ -102,18 +104,22 @@ def generate_sparql_query(Entity, Relationship, Meaning):
                 return "\n".join(entities)
             else:
                 logger.info("No relevant data found for the Question.")
+                st.session_state.current_sparql_query = "No SPARQL query available yet"
                 return "No relevant data found for the Question."
-
+                
         except Exception as e:
             logger.error(f"Error executing SPARQL query: {e}")
+            st.session_state.current_sparql_query = "No SPARQL query available yet"
             return f"An issue occurred while querying DBpedia. Please check the query or try again later. Error: {str(e)}"
         
         except SPARQLExceptions.QueryBadFormed as e:
             logger.error(f"SPARQL QueryBadFormed Error: {e}")
+            st.session_state.current_sparql_query = "No SPARQL query available yet"
             return None  # Return None if the query is malformed
 
     except Exception as e:
         logger.error(f"Error generating SPARQL query: {e}")
+        st.session_state.current_sparql_query = "No SPARQL query available yet"
         return f"An issue occurred while generating the SPARQL query. Error: {str(e)}"
     
 

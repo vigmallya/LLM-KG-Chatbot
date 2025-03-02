@@ -41,17 +41,20 @@ def streamlit_ui():
         # choice = option_menu( 'KG-QA', ['Home', 'Our Team'])  
         choice = option_menu( menu_title= 'KG-QA',
                              options = ['Home', 'Our Team'],
-                             icons = ['house','envelope'],
-                             menu_icon = "cast",
+                             icons = ['house-fill','people-fill'],
+                             menu_icon = "diagram-3-fill",
                              default_index=0,)  
 
 
     if choice == 'Home':
         with header:
-            st.title( 'LLM KG Chat with me')
+            st.title('🌍 📖 Knowledge Graph Question Answering Chatbot')
+            st.write("Got a question? Ask away, and I'll fetch the answer from the mighty DBpedia knowledge graph")
             # Initialize chat history
         if "messages" not in st.session_state:
             st.session_state.messages = []
+        if "current_sparql_query" not in st.session_state:
+            st.session_state.current_sparql_query = None
 
         # Message will look like
         # {
@@ -65,9 +68,12 @@ def streamlit_ui():
         for message in st.session_state.messages: 
             with st.chat_message(message["role"]):
                 st.markdown(message["content"])
+        # Create expanders in sidebar
+        with st.sidebar.expander("See generated SPARQL Query here"):
+            response_placeholder = st.code("No SPARQL query available yet", language="sparql")
 
+        if prompt := st.chat_input("Enter your question here..."):  #this line will check if the prompt is empty or not
 
-        if prompt := st.chat_input("What is up?"):  #this line will check if the prompt is empty or not
             # Display user message in chat message container
             with st.chat_message("user"):
                 st.markdown(prompt)
@@ -77,28 +83,31 @@ def streamlit_ui():
             # Start the timer to measure response time
             start_time = time.time()
 
-            # Create a placeholder for dynamically updating the time taken
-            time_placeholder = st.sidebar.empty()
-
             # Display assistant response in chat message container
             with st.chat_message("assistant"):
                 message_placeholder = st.empty()
-                full_response = ""
                 with st.spinner('Fetching the answer...'):
                     response = process_question_and_get_sparql_data(prompt)   
-
+        
             # Calculate the time taken for the response
             end_time = time.time()
             time_taken = end_time - start_time  # Time in seconds
 
             # Display assistant response with the time taken for the request
             message_placeholder.markdown(response)
+             # Create a placeholder for dynamically updating the time taken
+            time_placeholder = st.empty()
 
             # Update time dynamically in the placeholder
             time_placeholder.markdown(f"**Time Taken for Response**: {time_taken:.2f} seconds")
             st.session_state.messages.append({"role": "assistant", "content": response})
+            
+            #To display SPARQL query in realtime
+            if "current_sparql_query" in st.session_state and st.session_state.current_sparql_query:
+                response_placeholder.code(st.session_state.current_sparql_query, language="sparql")
+            else:
+                response_placeholder.write("No SPARQL query available yet")     
         
-      
     elif choice == 'Our Team': 
         st.title("Leuphana university")
 

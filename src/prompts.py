@@ -43,25 +43,6 @@ Entity_Relation_examples = [
     }
 ]
 
-Entity_Relation_examples1 =[
-  {
-  "Question": "Who directed the movie Inception?",
-  "Response": '{{"Entity": "Inception","Relationship": "director", "Meaning": "The question is asking for the person who directed the movie Inception."}}'
-},
-{
-  "Question": "Who are the actors in the movie Interstellar?",
-  "Response": '{{"Entity": "Interstellar","Relationship": "actors", "Meaning": "The question is asking for the individuals who acted in the movie Interstellar."}}'
-},
-{
-  "Question": "What is the release year of the movie The Dark Knight?",
-  "Response": '{{"Entity": "The Dark Knight","Relationship": "release year", "Meaning": "The question is asking for the year in which the movie The Dark Knight was released."}}'
-},
-{
-  "Question": "What awards has the movie Inception won?",
-  "Response": '{{"Entity": "Inception","Relationship": "awards", "Meaning": "The question is asking for the awards that the movie Inception has won."}}'
-}
-]
-
 # Define the prompt template for Entity & Relation individual examples
 Entity_Relation_example_prompt = PromptTemplate.from_template(
     "Question: {Question}\nResponse: {Response}"
