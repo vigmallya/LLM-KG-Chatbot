@@ -18,8 +18,8 @@ def streamlit_ui():
     with st.sidebar:
         # choice = option_menu( 'KG-QA', ['Home', 'Our Team'])  
         choice = option_menu( menu_title= 'KG-QA',
-                             options = ['Home', 'Our Team'],
-                             icons = ['house-fill','people-fill'],
+                             options = ['Home'],
+                             icons = ['house-fill'],
                              menu_icon = "diagram-3-fill",
                              default_index=0,)
 
