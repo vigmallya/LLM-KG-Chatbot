@@ -1,4 +1,8 @@
 import streamlit as st
+
+#Configure the Streamlit page with a custom page title
+st.set_page_config(page_title="KG-QA Chatbot", page_icon=":earth_asia::book:", layout="wide")
+
 import time
 from sparql_handler import process_question_and_get_sparql_data 
 from logger import setup_logger 
@@ -6,6 +10,7 @@ from streamlit_option_menu import option_menu
 import json
 
 logger=setup_logger()
+
 
 header = st.container()
 
@@ -94,8 +99,5 @@ def streamlit_ui():
             
             else:
                 raw_sparql_response_placeholder.write("No Response available yet")          
-        
-    elif choice == 'Our Team': 
-        st.title("Leuphana university")
 
 streamlit_ui()
