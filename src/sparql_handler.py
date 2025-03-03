@@ -21,46 +21,47 @@ chain_Entitiy_Relationship = RunnableSequence(
     | llm_connection # Call LLM to process the first prompt 
 )
 
-#new
 def extract_entity_relationship_meaning(question):
     # Extrac entity, relationship and meaning
     try:
         response = chain_Entitiy_Relationship.invoke({"Question": question})
         response_value = response.content.strip().replace("```json", "").replace("```", "").replace("`", "")
 
+
         if not response_value:
             logger.warning("Received an empty response from chain_Entitiy_Relationship.")
-            return None, "Error: Empty response received.", ""
+            return None, "Error: Empty response received."
         
         try:
             response_data = json.loads(response_value)
         except json.JSONDecodeError as e:
             logger.error(f"JSON Decode Error: {e}, Response: {response_value}")
-            return None, f"Failed to parse JSON: {e}", ""
+            return None, f"Failed to parse JSON: {e}"
 
         # Extract Entity, Relationship, and Meaning
-        Entity = response_data.get("Entity")
-        Relationship = response_data.get("Relationship")
-        Meaning = response_data.get("Meaning")
+        Entities = response_data.get("Entities")
+        Relationships = response_data.get("Relationships")
+        st.session_state.current_entites_relationships = {"Entities": Entities, "Relationshios": Relationships}
+        print(Entities,Relationships)
 
         missing_fields = []
-        if not Entity:
-            missing_fields.append("Entity")
-        if not Relationship:
-            missing_fields.append("Relationship")
-        if not Meaning:
-            missing_fields.append("Meaning")
-        
+        if not Entities:
+            missing_fields.append("Entities")
+        if not Relationships:
+            missing_fields.append("Relationships")
         if missing_fields:
             missing_fields_str = ', '.join(missing_fields)
             logger.error(f"Missing fields in response data: {missing_fields_str}")
-            return None, f"Error: Missing fields: {missing_fields_str}", ""
-        logger.info(f"Extracted Entity: {Entity}, Relationship: {Relationship}, Meaning: {Meaning}")
-        return Entity, Relationship, Meaning
+            # return None, f"Error: Missing fields: {missing_fields_str}"
+            st.session_state.current_entites_relationships = "No Entities/Relatioships\navailabe yet"
+            return None, f"Could not Find {missing_fields_str}, Please ask the valid Questions"
+        logger.info(f"Extracted Entities: {Entities}, Relationships: {Relationships}")
+        return Entities, Relationships
 
     except Exception as e:
         logger.exception("An unexpected error occurred during the extraction process.")
-        return None, f"An unexpected error occurred: {str(e)}", ""
+        st.session_state.current_entites_relationships = "No Entities/Relatioships\navailabe yet"
+        return None, f"An unexpected error occurred: {str(e)}"
 
 
 #Code Related to SPARQL Query Generation
@@ -69,16 +70,16 @@ chain_Sparql_Query = RunnableSequence(
     | llm_connection # Call LLM to generate the Sparql Query
 )
 
-#new
-def generate_sparql_query(Entity, Relationship, Meaning):
+def generate_sparql_query(Entities, Relationships):
+    print(Entities, Relationships)
     # Generate SPARQL Query
     try:
-        sparql_query_response = chain_Sparql_Query.invoke({"Entity": Entity, "Relationship": Relationship, "Meaning": Meaning})
+        sparql_query_response = chain_Sparql_Query.invoke({"Entities": Entities, "Relationships": Relationships})
         
         if not sparql_query_response.content.strip():
             logger.warning("Empty response received from chain_Sparql_Query.")
             return "Error: No SPARQL query generated."
-
+        
         cleaned_response = sparql_query_response.content.strip().replace("```SPARQL", "").replace("```", "").replace("`", "")
         logger.info(f"Generated SPARQL query: {cleaned_response}")
         st.session_state.current_sparql_query = cleaned_response
@@ -125,20 +126,20 @@ def generate_sparql_query(Entity, Relationship, Meaning):
 
 def process_question_and_get_sparql_data(question):
     logger.info("Received the following question:: " + question)
-    Entity, Relationship_or_error, Meaning = extract_entity_relationship_meaning(question)
+    Entities, Relationship_or_error = extract_entity_relationship_meaning(question)
     
-    if not Entity:
-        # If error occurs during entity extraction, return error message
+    if not Entities:
+        # If error occurs during Entities extraction, return error message
         return Relationship_or_error
 
     # Generate and return the SPARQL result
-    return generate_sparql_query(Entity, Relationship_or_error, Meaning)
+    return generate_sparql_query(Entities, Relationship_or_error)
 
 
 # # working questions
 # question= "Where was naredra modi was born?"
 # question= "Who directed the movie 'The Matrix'?"
 
-
+# process_question_and_get_sparql_data("Where was naredra modi was born?")
 
 

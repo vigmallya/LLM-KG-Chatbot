@@ -3,35 +3,8 @@ import time
 from sparql_handler import process_question_and_get_sparql_data 
 from logger import setup_logger 
 from streamlit_option_menu import option_menu
+import json
 
-# #progress bar of app
-# txt = "% Completed"
-# progress_bar = st.progress(0, text = txt)
-# for pr in range (100) :
-#     time.sleep(0.1)
-#     progress_bar.progress(pr + 1 , text = txt)
-
-
-# # Check if 'has_run' is not set in session_state, and if not, set it to False
-# if 'has_run' not in st.session_state:
-#     st.session_state.has_run = False
-
-# # Initialize the progress bar and run the loop only if it hasn't been run before
-# if not st.session_state.has_run:
-#     progress_bar_container = st.empty()
-#     # Initialize the progress bar
-#     txt = "% Completed"
-#     progress_bar = st.progress(0, text=txt)
-    
-#     # Run the loop to update the progress bar
-#     for pr in range(100):
-#         time.sleep(0.1)  # Simulate some work being done
-#         progress_bar.progress(pr + 1, text=txt)  # Update progress bar
-    
-#     # Set the flag to True so that the loop won't run again on next page load
-#     st.session_state.has_run = True
-#     progress_bar_container.empty()
-#-----------------------------------------------------------------------------------------------------------------
 logger=setup_logger()
 
 header = st.container()
@@ -43,37 +16,31 @@ def streamlit_ui():
                              options = ['Home', 'Our Team'],
                              icons = ['house-fill','people-fill'],
                              menu_icon = "diagram-3-fill",
-                             default_index=0,)  
-
+                             default_index=0,)
 
     if choice == 'Home':
         with header:
             st.title('🌍 📖 Knowledge Graph Question Answering Chatbot')
             st.write("Got a question? Ask away, and I'll fetch the answer from the mighty DBpedia knowledge graph")
-            # Initialize chat history
+         # Initialize chat history
         if "messages" not in st.session_state:
             st.session_state.messages = []
+        if "current_entites_relationships" not in st.session_state:
+            st.session_state.current_entites_relationships = None
         if "current_sparql_query" not in st.session_state:
             st.session_state.current_sparql_query = None
-
-        # Message will look like
-        # {
-        #     "messages": [
-        #         {"role": "user", "content": "Your prompt"},
-        #         {"role": "assistant", "content": "Chatbot Response "}
-        #     ]
-        # }
 
         # Display chat messages from history on app rerun
         for message in st.session_state.messages: 
             with st.chat_message(message["role"]):
                 st.markdown(message["content"])
         # Create expanders in sidebar
-        with st.sidebar.expander("See generated SPARQL Query here"):
+        with st.sidebar.expander("See Enities and Relationships Here"):
+            entity_relationship_placeholder = st.code("No Entities/Relatioships\navailabe yet", language='json')
+        with st.sidebar.expander("See Generated SPARQL Query Here"):
             response_placeholder = st.code("No SPARQL query available yet", language="sparql")
 
         if prompt := st.chat_input("Enter your question here..."):  #this line will check if the prompt is empty or not
-
             # Display user message in chat message container
             with st.chat_message("user"):
                 st.markdown(prompt)
@@ -102,7 +69,13 @@ def streamlit_ui():
             time_placeholder.markdown(f"**Time Taken for Response**: {time_taken:.2f} seconds")
             st.session_state.messages.append({"role": "assistant", "content": response})
             
-            #To display SPARQL query in realtime
+            #To display Entites , Relationships and SPARQL query in realtime
+            if "current_entites_relationships" in st.session_state and st.session_state.current_entites_relationships:
+                formatted_json = json.dumps(st.session_state.current_entites_relationships, indent=4)
+                entity_relationship_placeholder.code(formatted_json, language="json")
+            else:
+                entity_relationship_placeholder.write("No Entities/Relatioships\navailabe yet")
+
             if "current_sparql_query" in st.session_state and st.session_state.current_sparql_query:
                 response_placeholder.code(st.session_state.current_sparql_query, language="sparql")
             else:
