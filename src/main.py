@@ -15,11 +15,10 @@ logger=setup_logger()
 header = st.container()
 
 def streamlit_ui():
-    with st.sidebar:
-        # choice = option_menu( 'KG-QA', ['Home', 'Our Team'])  
+    with st.sidebar: 
         choice = option_menu( menu_title= 'KG-QA',
-                             options = ['Home'],
-                             icons = ['house-fill'],
+                             options = ['Home','Architecture of Chatbot'],
+                             icons = ['house-fill','columns-gap'],
                              menu_icon = "diagram-3-fill",
                              default_index=0,)
 
@@ -98,6 +97,10 @@ def streamlit_ui():
                     raw_sparql_response_placeholder.markdown(formatted_links, unsafe_allow_html=True)
             
             else:
-                raw_sparql_response_placeholder.write("No Response available yet")          
+                raw_sparql_response_placeholder.write("No Response available yet")  
 
+    elif choice == 'Architecture of Chatbot': 
+        st.title("Architecture of Chatbot")
+        st.image('assets/flow_diagram.png', caption='The flow diagram above illustrates the architecture and the workflow of the KG-QA-Chatbot. It shows how the chatbot processes the input query, fetches relevant data from DBpedia, and generates an appropriate response using a language model.', use_container_width=True)
+        
 streamlit_ui()

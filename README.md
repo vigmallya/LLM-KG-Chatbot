@@ -134,12 +134,17 @@ Here are some example questions you can use to test the chatbot:
 - Who painted the Mona Lisa?  
 - Who wrote Romeo and Juliet?  
 
+
 ### **Moderate**  
-- Who directed the movie “Inception”?  
-- Where was Narendra Modi born?  
-- Where was Albert Einstein born?  
+- Where was Narendra Modi born? /Where was Albert Einstein born?  
+- How tall is the Eiffel Tower in meters?
+- Who directed the movie "The Matrix"?  
+- What is the maximum depth of the Pacific Ocean in meters?
+- How old was Albert Einstein when he died?
+
 
 ### **Challenging**  
+- How many official languages does Singapore/Switzerland have?
 - What is the route end of the Birmingham and Oxford Junction Railway?  
 - Where can one find Dzogchen Ponlop Rinpoche?  
 - Which car brand has manufactured the most models?  
