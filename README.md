@@ -17,7 +17,7 @@ The flow diagram above illustrates the architecture and the workflow of the LLM-
 - **Shree Shaangavi N** -
 
 ## Project Structure
-
+```bash
 LLM-KG-Chatbot/
 ├── src/                          # Contains all the source code files for the project
 │   ├── __init__.py                # Marks the folder as a Python package (if needed)
@@ -32,7 +32,7 @@ LLM-KG-Chatbot/
 │   └── secrets.toml               # Stores sensitive information like API keys and credentials
 ├── requirements.txt               # Lists the external libraries and dependencies required to run the project
 ├── README.md                      # Provides an overview of the project, installation instructions, and usage details
-
+```
 
 ## Installation Instructions
 
