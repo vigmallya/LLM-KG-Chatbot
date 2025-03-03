@@ -23,7 +23,7 @@ LLM-KG-Chatbot/
 │   ├── __init__.py                # Marks the folder as a Python package (if needed)
 │   ├── main.py                    # Main execution script for running the chatbot or app
 │   ├── logger.py                  # Contains logging functionality for tracking events and errors
-│   ├── prompt_templates.py        # Holds templates for generating prompts to the language model
+│   ├── prompt_template.py        # Holds templates for generating prompts to the language model
 │   ├── prompts.py                 # Defines the actual prompts used in the interaction with the model
 │   ├── sparql_handler.py          # Handles querying and interacting with the SPARQL endpoint (for knowledge graph queries)
 │   ├── helper.py                  # Includes helper functions used throughout the project
