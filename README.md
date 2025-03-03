@@ -27,7 +27,7 @@ The **KG-QA-Chatbot** project combines a **Language Model** (LLM) with a **Knowl
 
 ![image](assets/flow_diagram.png)
 
-The flow diagram above illustrates the architecture and the workflow of the LLM-KG-Chatbot. It shows how the chatbot processes the input query, fetches relevant data from DBpedia, and generates an appropriate response using a language model.
+The flow diagram above illustrates the architecture and the workflow of the KG-QA-Chatbot. It shows how the chatbot processes the input query, fetches relevant data from DBpedia, and generates an appropriate response using a language model.
 
 ## Team Members
 
