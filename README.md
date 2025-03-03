@@ -4,6 +4,8 @@
 
 The **KG-QA-Chatbot** project combines a **Language Model** (LLM) with a **Knowledge Graph** (KG) to create a chatbot capable of answering user queries with knowledge extracted from DBpedia. This repository provides the code for building, testing, and running the chatbot, including all necessary steps for setup and usage. The system is designed to fetch data from a knowledge graph, process the information using a pre-trained language model, and provide relevant responses.
 
+![image](assets/'KG_QA_Chatbot'.png)
+
 ## Table of Contents
 
 1. [Overview](#overview)
@@ -136,7 +138,7 @@ Here are some example questions you can use to test the chatbot:
 
 
 ### **Moderate**  
-- Where was Narendra Modi born? /Where was Albert Einstein born?  
+- Where was Narendra Modi born? / Where was Albert Einstein born?  
 - How tall is the Eiffel Tower in meters?
 - Who directed the movie "The Matrix"?  
 - What is the maximum depth of the Pacific Ocean in meters?
@@ -144,7 +146,7 @@ Here are some example questions you can use to test the chatbot:
 
 
 ### **Challenging**  
-- How many official languages does Singapore/Switzerland have?
+- How many official languages does Singapore have? /  How many official languages does Switzerland have?
 - What is the route end of the Birmingham and Oxford Junction Railway?  
 - Where can one find Dzogchen Ponlop Rinpoche?  
 - Which car brand has manufactured the most models?  
