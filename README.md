@@ -146,6 +146,11 @@ Here are some example questions you can use to test the chatbot:
 
 These queries will be processed by the chatbot, and it will return the relevant information fetched from DBpedia.
 
+## Acknowledgments
+**Educational Resources**:
+  - [Idea for Flow of the Chatbot](https://www.youtube.com/watch?v=KMXQ4SVLwmo&list=PLqcuyyFUacMjCDvXrIf5E_FQQ5l7ES8xI&index=16)
+  - [Setting up UI](https://www.youtube.com/watch?v=sBhK-2K9bUc&list=PLqcuyyFUacMjCDvXrIf5E_FQQ5l7ES8xI&index=18)
+
 ## Contribution Guidelines
 
 Feel free to contribute to this project. To make contributions, follow these steps:
