@@ -71,11 +71,12 @@ Clone this repository to your local machine using the following command:
 ```bash
 git clone https://github.com/vigmallya/LLM-KG-Chatbot.git
 cd LLM-KG-Chatbot
-
+```
 
 ### Step 2: Create a virtual environment
 
-It is recommended to use a virtual environment to manage dependencies. Create and activate a virtual environment by running the following commands:
+It is recommended to use a virtual environment to manage dependencies. 
+Create and activate a virtual environment by running the following commands:
 
 For **Windows**:
 
