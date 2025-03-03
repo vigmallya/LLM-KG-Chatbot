@@ -101,26 +101,31 @@ def generate_sparql_query(Entities, Relationships):
                 logger.info(f"Query results: {all_results}")
                 
                 # Assuming extract_entity is defined elsewhere
+                st.session_state.current_sparql_response = all_results
                 entities = [extract_entity(uri) for uri in all_results]
                 return "\n".join(entities)
             else:
                 logger.info("No relevant data found for the Question.")
                 st.session_state.current_sparql_query = "No SPARQL query available yet"
+                st.session_state.current_sparql_response = "No Response available yet"
                 return "No relevant data found for the Question."
                 
         except Exception as e:
             logger.error(f"Error executing SPARQL query: {e}")
             st.session_state.current_sparql_query = "No SPARQL query available yet"
+            st.session_state.current_sparql_response = "No Response available yet"
             return f"An issue occurred while querying DBpedia. Please check the query or try again later. Error: {str(e)}"
         
         except SPARQLExceptions.QueryBadFormed as e:
             logger.error(f"SPARQL QueryBadFormed Error: {e}")
             st.session_state.current_sparql_query = "No SPARQL query available yet"
+            st.session_state.current_sparql_response = "No Response available yet"
             return None  # Return None if the query is malformed
 
     except Exception as e:
         logger.error(f"Error generating SPARQL query: {e}")
         st.session_state.current_sparql_query = "No SPARQL query available yet"
+        st.session_state.current_sparql_response = "No Response available yet"
         return f"An issue occurred while generating the SPARQL query. Error: {str(e)}"
     
 
@@ -139,7 +144,6 @@ def process_question_and_get_sparql_data(question):
 # # working questions
 # question= "Where was naredra modi was born?"
 # question= "Who directed the movie 'The Matrix'?"
-
 # process_question_and_get_sparql_data("Where was naredra modi was born?")
 
 

@@ -15,16 +15,19 @@ Entity_relation_example=[
 
 Entity_relationship_prompt_template="""
 Instruction:
-Extract the entities and relationships present in the given natural language text (NLT). The extracted information should be structured, making it suitable for further processing i.e knowledge graph SPARQL queries generation.
+Extract the entities and relationships present in the given natural language text (NLT) or questions. The extracted information should be structured, making it suitable for further processing i.e knowledge graph SPARQL queries generation.
 
 Guidelines:
-Identify entities, which represent real-world objects, people, places, or concepts.
-Extract relationships that describe how the entities are connected.
+Identify entities, which represent real-world objects, people, places, or concepts etc.
+Extract relationships that describe how the entities are connected based on the question itself.
+Focus only on the question part for extracting entities and relationships, and do not include the answer.
 Handle complex queries that may involve multiple entities and relationships.
+
 Provide output in JSON format for structured processing.
 Return only the Entites and Relationships without any additional explanations. even the ```json and ``` at the end
 Below is the examples:
 """
+
 
 Sparql_prompt_template="""
 Instruction:

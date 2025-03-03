@@ -29,6 +29,8 @@ def streamlit_ui():
             st.session_state.current_entites_relationships = None
         if "current_sparql_query" not in st.session_state:
             st.session_state.current_sparql_query = None
+        if "current_sparql_response" not in st.session_state:
+            st.session_state.current_sparql_response = None
 
         # Display chat messages from history on app rerun
         for message in st.session_state.messages: 
@@ -39,6 +41,8 @@ def streamlit_ui():
             entity_relationship_placeholder = st.code("No Entities/Relatioships\navailabe yet", language='json')
         with st.sidebar.expander("See Generated SPARQL Query Here"):
             response_placeholder = st.code("No SPARQL query available yet", language="sparql")
+        with st.sidebar.expander("See Response given by Knowledge Graph"):
+            raw_sparql_response_placeholder = st.markdown("No Response available yet", unsafe_allow_html=True)
 
         if prompt := st.chat_input("Enter your question here..."):  #this line will check if the prompt is empty or not
             # Display user message in chat message container
@@ -79,7 +83,13 @@ def streamlit_ui():
             if "current_sparql_query" in st.session_state and st.session_state.current_sparql_query:
                 response_placeholder.code(st.session_state.current_sparql_query, language="sparql")
             else:
-                response_placeholder.write("No SPARQL query available yet")     
+                response_placeholder.write("No SPARQL query available yet")
+
+            if "current_sparql_response" in st.session_state and st.session_state.current_sparql_response:
+                formatted_links = "\n".join([f"[{url}]({url})" for url in st.session_state.current_sparql_response])
+                raw_sparql_response_placeholder.markdown(formatted_links, unsafe_allow_html=True)
+            else:
+                raw_sparql_response_placeholder.write("No Response available yet")          
         
     elif choice == 'Our Team': 
         st.title("Leuphana university")
