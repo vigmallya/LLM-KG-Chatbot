@@ -4,7 +4,7 @@ from langchain.schema.runnable import RunnableSequence
 from SPARQLWrapper import SPARQLWrapper, JSON, SPARQLExceptions
 import json
 from logger import setup_logger
-from prompts import Entity_Relation_prompt, Sparql_Query_prompt
+from prompts import Entity_Relation_prompt, Sparql_Query_prompt,Response_generator_prompt
 from config import MODEL_API_KEY, MODEL_END_POINT
 from helper import extract_entity
 logger=setup_logger()
@@ -54,6 +54,8 @@ def extract_entity_relationship_meaning(question):
             logger.error(f"Missing fields in response data: {missing_fields_str}")
             # return None, f"Error: Missing fields: {missing_fields_str}"
             st.session_state.current_entites_relationships = "No Entities/Relatioships\navailabe yet"
+            st.session_state.current_sparql_query = "No SPARQL query available yet"
+            st.session_state.current_sparql_response = "No Response available yet"
             return None, f"Could not Find {missing_fields_str}, Please ask the valid Questions"
         logger.info(f"Extracted Entities: {Entities}, Relationships: {Relationships}")
         return Entities, Relationships
@@ -61,6 +63,8 @@ def extract_entity_relationship_meaning(question):
     except Exception as e:
         logger.exception("An unexpected error occurred during the extraction process.")
         st.session_state.current_entites_relationships = "No Entities/Relatioships\navailabe yet"
+        st.session_state.current_sparql_query = "No SPARQL query available yet"
+        st.session_state.current_sparql_response = "No Response available yet"
         return None, f"An unexpected error occurred: {str(e)}"
 
 
@@ -70,7 +74,26 @@ chain_Sparql_Query = RunnableSequence(
     | llm_connection # Call LLM to generate the Sparql Query
 )
 
-def generate_sparql_query(Entities, Relationships):
+chain_response_generator = RunnableSequence(
+    Response_generator_prompt
+    | llm_connection # Call LLM to generate the Sparql Query
+)
+def generate_response(question, response):
+    st.session_state.current_sparql_response = response
+    try:
+        final_response_generator = chain_response_generator.invoke({"Question": question, "SPARQL_Response": response})
+        if final_response_generator.content and isinstance(final_response_generator.content, str):
+            return final_response_generator.content.strip()
+        else:
+            st.session_state.current_sparql_query = "No SPARQL query available yet"
+            st.session_state.current_sparql_response = "No Response available yet"
+            return "No valid response received from the LLM."
+    except Exception as e:
+        st.session_state.current_sparql_query = "No SPARQL query available yet"
+        st.session_state.current_sparql_response = "No Response available yet"
+        return f"An error occurred while fetching the response: {str(e)}"
+
+def generate_sparql_query(Entities, Relationships,question):
     print(Entities, Relationships)
     # Generate SPARQL Query
     try:
@@ -100,10 +123,10 @@ def generate_sparql_query(Entities, Relationships):
                 all_results = [binding[list(binding.keys())[0]]["value"] for binding in bindings]
                 logger.info(f"Query results: {all_results}")
                 
-                # Assuming extract_entity is defined elsewhere
-                st.session_state.current_sparql_response = all_results
-                entities = [extract_entity(uri) for uri in all_results]
-                return "\n".join(entities)
+                # entities = [extract_entity(uri) for uri in all_results]
+                # return "\n".join(entities)
+                final_output = generate_response(question, all_results)
+                return final_output
             else:
                 logger.info("No relevant data found for the Question.")
                 st.session_state.current_sparql_query = "No SPARQL query available yet"
@@ -138,7 +161,7 @@ def process_question_and_get_sparql_data(question):
         return Relationship_or_error
 
     # Generate and return the SPARQL result
-    return generate_sparql_query(Entities, Relationship_or_error)
+    return generate_sparql_query(Entities, Relationship_or_error,question)
 
 
 # # working questions

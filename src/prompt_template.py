@@ -28,7 +28,6 @@ Return only the Entites and Relationships without any additional explanations. e
 Below is the examples:
 """
 
-
 Sparql_prompt_template="""
 Instruction:
 Transform the provided entities and relationships into a valid SPARQL query for DBpedia. The generated query should accurately represent the semantic connections between entities and enable effective retrieval of information from the knowledge graph.
@@ -97,3 +96,42 @@ Sparql_examples = [
     "Query": "PREFIX dbo: <http://dbpedia.org/ontology/> \nSELECT DISTINCT ?director WHERE {{ \n  ?movie rdf:type dbo:Film . \n  ?movie dbo:director ?director . \n}} \nGROUP BY ?director \nORDER BY DESC(COUNT(?movie)) \nLIMIT 1"
   }
 ]
+
+Response_examples=[
+    {
+      "Question": "Where was Narendra Modi born?",
+      "SPARQL_Response": ["http://dbpedia.org/resource/Bombay_State", "http://dbpedia.org/resource/Vadnagar", "http://dbpedia.org/resource/India"],
+      "Expected_Output": "Narendra Modi was born in Vadnagar, which was part of Bombay State, now in India."
+    },
+    {
+      "Question": "Who is the founder of Microsoft?",
+      "SPARQL_Response": ["http://dbpedia.org/resource/Bill_Gates", "http://dbpedia.org/resource/Paul_Allen"],
+      "Expected_Output": "Microsoft was founded by Bill Gates and Paul Allen."
+    },
+    {
+      "Question": "What is the capital of France?",
+      "SPARQL_Response": ["http://dbpedia.org/resource/Paris"],
+      "Expected_Output": "The capital of France is Paris."
+    },
+    {
+      "Question": "Who wrote 'Pride and Prejudice'?",
+      "SPARQL_Response": ["http://dbpedia.org/resource/Jane_Austen"],
+      "Expected_Output": "Pride and Prejudice was written by Jane Austen."
+    },
+    {
+      "Question": "Which rivers flow through Egypt?",
+      "SPARQL_Response": ["http://dbpedia.org/resource/Nile"],
+      "Expected_Output": "The Nile River flows through Egypt."
+    }
+  ]
+Resonse_generate_template="""
+Instruction:
+Generate a natural language answer based only strictly on the given question and SPARQL response. Do not add any extra details. Maintain grammatical correctness and readability.
+Input Format:
+Question: {Question}
+SPARQL_Response: {SPARQL_Response}
+Expected Output:
+A well-formed answer in natural language that directly addresses the question using only the provided response.
+
+Add this line infront of all the answers "Based on the question and the retrieved information from the DBpedia knowledge graph..\n" and start the asnwer in next line
+"""

@@ -86,8 +86,12 @@ def streamlit_ui():
                 response_placeholder.write("No SPARQL query available yet")
 
             if "current_sparql_response" in st.session_state and st.session_state.current_sparql_response:
-                formatted_links = "\n".join([f"[{url}]({url})" for url in st.session_state.current_sparql_response])
-                raw_sparql_response_placeholder.markdown(formatted_links, unsafe_allow_html=True)
+                if st.session_state.current_sparql_response == "No Response available yet":
+                    raw_sparql_response_placeholder.write("No Response available yet")
+                else:
+                    formatted_links = "\n".join([f"[{url}]({url})" for url in st.session_state.current_sparql_response])
+                    raw_sparql_response_placeholder.markdown(formatted_links, unsafe_allow_html=True)
+            
             else:
                 raw_sparql_response_placeholder.write("No Response available yet")          
         
