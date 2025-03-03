@@ -4,7 +4,7 @@
 
 The **KG-QA-Chatbot** project combines a **Language Model** (LLM) with a **Knowledge Graph** (KG) to create a chatbot capable of answering user queries with knowledge extracted from DBpedia. This repository provides the code for building, testing, and running the chatbot, including all necessary steps for setup and usage. The system is designed to fetch data from a knowledge graph, process the information using a pre-trained language model, and provide relevant responses.
 
-![image](assets/'KG_QA_Chatbot'.png)
+![image](assets/KG_QA_Chatbot.png)
 
 ## Table of Contents
 
