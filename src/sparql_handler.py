@@ -42,7 +42,6 @@ def extract_entity_relationship_meaning(question):
         Entities = response_data.get("Entities")
         Relationships = response_data.get("Relationships")
         st.session_state.current_entites_relationships = {"Entities": Entities, "Relationshios": Relationships}
-        print(Entities,Relationships)
 
         missing_fields = []
         if not Entities:
@@ -94,7 +93,6 @@ def generate_response(question, response):
         return f"An error occurred while fetching the response: {str(e)}"
 
 def generate_sparql_query(Entities, Relationships,question):
-    print(Entities, Relationships)
     # Generate SPARQL Query
     try:
         sparql_query_response = chain_Sparql_Query.invoke({"Entities": Entities, "Relationships": Relationships})

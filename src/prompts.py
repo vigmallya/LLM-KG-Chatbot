@@ -42,9 +42,6 @@ Response_generator_prompt = FewShotPromptTemplate(
     input_variables=["Question", "SPARQL_Response"],
 )
 
-formatted_response = ", ".join(["http://dbpedia.org/resource/Bombay_State"])
-print(Response_generator_prompt.format(Question="Hello", SPARQL_Response=formatted_response))
-
 
 #Testing
 # entities_str = json.dumps(["City", "Skyscraper"])
